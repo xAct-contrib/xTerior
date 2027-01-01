@@ -164,6 +164,44 @@ last lines of the code of FormVarD.
 ------------------------------------------------------------------
 2018
 
-14 Nov 2018: corrected wrong sign in the definition of the co-differential.
+ 3 Mar - Defined the action of Dagger on Coframe and dx. Improved support
+         for CCovD in connection and curvature forms.
+14 Nov - Corrected a sign in the definition of the co-differential.
+         Thanks to Alejandro Jiménez for finding it.
+       - Added support for CTensor in Wedge and CircleTimes.
+       - Introduced the Koszul operator and the index-free covariant
+         derivative.
+16 Dec - Added ExpandKoszul and ExpandCovD.
+       - Made FormIntegrate linear in sums of forms.
 
-Thanks to Alejandro Jiménez for finding it.
+------------------------------------------------------------------
+2019
+
+17 May - Fixed Diff on products by testing for nonzero form degree.
+       * Released with version number 0.9.1.
+
+------------------------------------------------------------------
+2021
+
+17 Apr - Corrected the sign in CodiffToDiff.
+19 Apr - Simplified the exponent of the sign factor in CodiffToDiff.
+
+------------------------------------------------------------------
+2023
+
+ 5 Oct - Added the product rule for the index-free covariant derivative
+         acting on CircleTimes.
+
+------------------------------------------------------------------
+2024
+
+ 2 Aug - Resolved the name conflict between xTerior's Diff and the
+         built-in Diff in Wolfram Language 14.1.
+ 5 Aug - Fixed the Leibniz rule for covariant derivatives of Wedge products.
+
+------------------------------------------------------------------
+2027
+
+ 1 Jan - Incorporated the Diff, Wedge and CircleTimes fixes into the
+         standalone xTerior.m distributed with xAct.
+       - Made the wedge products explicit in the coframe rule of UseCartan.
