@@ -1,0 +1,84 @@
+Notebook[{Cell[CellGroupData[{Cell["Hodge", "Title", CellID -> 109007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"Hodge", "[",
+              StyleBox["metric", FontSlant -> "Italic"], "]"}], "[",
+            StyleBox["form", FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]represents \
+the Hodge dual of form with respect to metric."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 109008],
+     Cell["Define metric with DefMetric before using it. A p-form on an \
+n-dimensional manifold is mapped to an (n-p)-form.", "Text",
+      CellID -> 109009], Cell["The operator is linear. Applying it twice \
+introduces the degree- and signature-dependent sign used by xTensor.",
+      "Text", CellID -> 109010], Cell["Use ExpandHodgeDual to express duals \
+of coframe wedge products through the metric volume tensor.", "Text",
+      CellID -> 109011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 109019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 109020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 109021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 109022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 109023],
+     Cell[
+      "In four Euclidean dimensions the dual of a one-form has degree three:"\
+, "Text", CellID -> 109001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Deg", "[", RowBox[{RowBox[{"Hodge", "[", "g",
+                "]"}], "[", RowBox[{"alpha", "[", "]"}], "]"}], "]"}]],
+         "Input", CellID -> 109002], Cell[BoxData["3"], "Output",
+         CellID -> 109003]}, Open]],
+     Cell["The double dual of a one-form has a minus sign:", "Text",
+      CellID -> 109004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"Hodge", "[", "g", "]"}], "[",
+            RowBox[{RowBox[{"Hodge", "[", "g", "]"}], "[", RowBox[{"alpha",
+                "[", "]"}], "]"}], "]"}]], "Input", CellID -> 109005],
+        Cell[BoxData[RowBox[{"-", InterpretationBox[StyleBox["alpha",
+              AutoSpacing -> False, ShowAutoStyles -> False], Global`alpha[],
+             Editable -> False]}]], "Output", CellID -> 109006]}, Open]]},
+    Open]], Cell[CellGroupData[{Cell["See Also", "Subsection",
+      CellID -> 109012], Cell[TextData[{ButtonBox["ExpandHodgeDual",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ExpandHodgeDual.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Codiff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Codiff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CodiffToDiff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CodiffToDiff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["FormVarD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "FormVarD.nb"], None}]}], "Text",
+      CellID -> 109013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 109036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 109037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 109014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 109015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 109016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 109017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 109018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

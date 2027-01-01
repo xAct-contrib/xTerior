@@ -1,3 +1,3 @@
 (* ::Package:: *)
 
-Get["xAct/xTerior/xTerior.m"]
+Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "xTerior.m"}]]

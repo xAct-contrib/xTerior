@@ -1,0 +1,60 @@
+Notebook[{Cell[CellGroupData[{Cell["UndefDiffForm", "Title",
+      CellID -> 102004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"UndefDiffForm", "[",
+            StyleBox["form", FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]removes \
+the definition of the differential-form tensor form."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 102005],
+     Cell["Supply the tensor head, such as alpha, rather than alpha[].",
+      "Text", CellID -> 102006], Cell["UndefDiffForm is an alias for \
+xTensor's UndefTensor. It removes the tensor definition and its associated \
+properties.", "Text", CellID -> 102007]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 102015],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 102016]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 102017],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 102018],
+     Cell[BoxData[RowBox[{RowBox[{"DefManifold", "[",
+           RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                 ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",", "i",
+                 ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}]], "Input",
+      CellID -> 102019],
+     Cell["Define a form, remove its definition, and check its tensor \
+status:", "Text", CellID -> 102001],
+     Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefDiffForm", "[",
+                RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+                "]"}], ";"}], "\[IndentingNewLine]",
+            RowBox[{RowBox[{"UndefDiffForm", "[", "alpha", "]"}], ";"}],
+            "\[IndentingNewLine]", RowBox[{"xTensorQ", "[", "alpha",
+              "]"}]}]], "Input", CellID -> 102002], Cell[BoxData["False"],
+         "Output", CellID -> 102003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 102008],
+     Cell[TextData[{ButtonBox["DefDiffForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "DefDiffForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Deg",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Deg.nb"], None}]}], "Text",
+      CellID -> 102009]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 102032],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 102033]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 102010],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 102011]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 102012],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 102013],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 102014]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

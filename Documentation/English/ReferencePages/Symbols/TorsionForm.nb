@@ -1,0 +1,102 @@
+Notebook[{Cell[CellGroupData[{Cell["TorsionForm", "Title", CellID -> 134007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"TorsionForm", "[",
+              StyleBox["covd", FontSlant -> "Italic"], "]"}], "[",
+            StyleBox["a", FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]represents \
+the tangent-bundle-valued torsion two-form of covd."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 134008],
+     Cell["covd must be a covariant derivative on a tangent bundle. The form \
+has one contravariant tangent-bundle slot and exterior degree two.", "Text",
+      CellID -> 134009], Cell["Use DefCovD with Torsion -> True when working \
+with a connection with torsion. UseCartan includes torsion in the first \
+structure equation when TorsionQ[covd] is True.", "Text", CellID -> 134010],
+     Cell["The supplied abstract TorsionForm head does not automatically \
+reduce to zero for torsion-free derivatives; use the connection's torsion \
+information explicitly.", "Text", CellID -> 134011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 134019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 134020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 134021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 134022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefCovD", "[",
+             RowBox[{RowBox[{"DD", "[", RowBox[{"-", "a"}], "]"}], ",",
+               RowBox[{"Torsion", "\[Rule]", "True"}]}], "]"}], ";"}]}]],
+      "Input", CellID -> 134023],
+     Cell["Inspect the torsion form of a connection with torsion:", "Text",
+      CellID -> 134001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"TorsionQ", "[", "DD",
+                "]"}], ",", RowBox[{"Deg", "[", RowBox[{RowBox[
+                   {"TorsionForm", "[", "DD", "]"}], "[", "a", "]"}],
+                "]"}]}], "}"}]], "Input", CellID -> 134002],
+        Cell[BoxData[RowBox[{"{", RowBox[{"True", ",", "2"}], "}"}]],
+         "Output", CellID -> 134003]}, Open]],
+     Cell["Apply the first Cartan structure equation:", "Text",
+      CellID -> 134004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"UseCartan", "[", RowBox[
+             {RowBox[{"Diff", "[", RowBox[{RowBox[{"Coframe", "[", "M",
+                    "]"}], "[", "a", "]"}], "]"}], ",", "DD"}], "]"}]],
+         "Input", CellID -> 134005],
+        Cell[BoxData[RowBox[{RowBox[{"-", RowBox[{"(", RowBox[
+                 {InterpretationBox[StyleBox[GridBox[
+                     {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                        GridBox[{{"a", " "}, {" ", "b"}}, RowSpacings -> 0,
+                         ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                          {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                     RowAlignments -> Center], AutoSpacing -> False,
+                    ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                     Global`DD][Global`a, -Global`b], Editable -> False],
+                  "\[Wedge]", InterpretationBox[StyleBox[GridBox[
+                     {{"\[Theta]", StyleBox[GridBox[{{"b"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`Coframe[Global`M][Global`b],
+                   Editable -> False]}], ")"}]}], "+", InterpretationBox[
+             StyleBox[GridBox[{{"\[GothicCapitalT][\[EmptyDownTriangle]]",
+                 StyleBox[GridBox[{{"a"}, {" "}}, RowSpacings -> 0,
+                   ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                     {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+               RowAlignments -> Center], AutoSpacing -> False,
+              ShowAutoStyles -> False], xAct`xTerior`TorsionForm[Global`DD][
+              Global`a], Editable -> False]}]], "Output", CellID -> 134006]},
+       Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 134012],
+     Cell[TextData[{ButtonBox["UseCartan", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "UseCartan.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Coframe",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Coframe.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChristoffelForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChristoffelForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["RiemannForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "RiemannForm.nb"], None}]}], "Text",
+      CellID -> 134013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 134036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 134037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 134014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 134015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 134016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 134017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 134018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

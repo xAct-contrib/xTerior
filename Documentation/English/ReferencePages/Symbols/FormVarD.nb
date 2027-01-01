@@ -1,0 +1,85 @@
+Notebook[{Cell[CellGroupData[{Cell["FormVarD", "Title", CellID -> 118004],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"FormVarD", "[",
+              RowBox[{StyleBox["form", FontSlant -> "Italic"], ",",
+                StyleBox["metric", FontSlant -> "Italic"]}], "]"}], "[",
+            StyleBox["expr", FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]takes the \
+variational derivative of the top-degree form expr with respect to form."}],
+      "Text", CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 118005],
+     Cell["expr must have top exterior degree on exactly one manifold and \
+have no free tensor indices. The metric must be nondegenerate.", "Text",
+      CellID -> 118006], Cell["Supply the form expression, including its \
+indices, as the first argument. The metric determines the Hodge dual and the \
+codifferential used for integration by parts.", "Text", CellID -> 118007],
+     Cell["The implementation handles sums, scalar functions, products, wedge \
+products, Hodge duals, and the supported exterior derivative and \
+codifferential expressions.", "Text", CellID -> 118008]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 118016],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 118017]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 118018],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 118019],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 118020],
+     Cell["Vary a quadratic four-form built from a two-form:", "Text",
+      CellID -> 118001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"FormVarD", "[", RowBox[{RowBox[
+                 {"beta", "[", "]"}], ",", "g"}], "]"}], "[",
+            RowBox[{RowBox[{"beta", "[", "]"}], "\[Wedge]",
+              RowBox[{RowBox[{"Hodge", "[", "g", "]"}], "[", RowBox[
+                 {"beta", "[", "]"}], "]"}]}], "]"}]], "Input",
+         CellID -> 118002], Cell[BoxData[RowBox[{"2", " ", InterpretationBox[
+             StyleBox[RowBox[{"\!\(\*SubscriptBox[\(*\), \(g\)]\)", "[",
+                RowBox[{InterpretationBox[StyleBox["beta", AutoSpacing ->
+                     False, ShowAutoStyles -> False], Global`beta[],
+                   Editable -> False]}], "]"}], AutoSpacing -> False,
+              ShowAutoStyles -> False], xAct`xTerior`Hodge[Global`g][
+              Global`beta[]], Editable -> False]}]], "Output",
+         CellID -> 118003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 118009],
+     Cell[TextData[{ButtonBox["DefDiffForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "DefDiffForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Hodge",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Hodge.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Codiff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Codiff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}]}], "Text",
+      CellID -> 118010]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 118033],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 118034]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 118011],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 118012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 118013],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 118014],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 118015]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

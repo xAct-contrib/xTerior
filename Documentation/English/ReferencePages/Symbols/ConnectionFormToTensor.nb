@@ -1,0 +1,83 @@
+Notebook[{Cell[CellGroupData[{Cell["ConnectionFormToTensor", "Title",
+      CellID -> 131004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ConnectionFormToTensor", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["covd", FontSlant -> "Italic"], ",", StyleBox["frame",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]expands \
+connection forms in expr into connection tensors relative to covd and \
+elements of frame."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 131005], Cell["frame must be the head Coframe or dx, without \
+a manifold argument. The manifold is inferred from the connection.", "Text",
+      CellID -> 131006], Cell["The function handles ChristoffelForm and \
+ConnectionForm. It uses Christoffel or AChristoffel tensors and creates \
+required connection-difference tensors when necessary.", "Text",
+      CellID -> 131007], Cell["covd is the reference derivative; using PD \
+gives the ordinary connection coefficients.", "Text", CellID -> 131008]},
+    Open]], Cell[CellGroupData[{Cell["Load xTerior", "Section",
+      CellID -> 131016], Cell[BoxData[RowBox[{"Needs", "[",
+         "\"xAct`xTerior`\"", "]"}]], "Input", CellID -> 131017]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 131018],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 131019],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 131020],
+     Cell["Express a connection form using Christoffel coefficients and dx:",
+      "Text", CellID -> 131001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ConnectionFormToTensor", "[",
+            RowBox[{RowBox[{RowBox[{"ChristoffelForm", "[", "CD", "]"}], "[",
+                RowBox[{"a", ",", RowBox[{"-", "b"}]}], "]"}], ",", "PD",
+              ",", "dx"}], "]"}]], "Input", CellID -> 131002],
+        Cell[BoxData[RowBox[{InterpretationBox[StyleBox[GridBox[{
+                {"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                  GridBox[{{"a", " ", " "}, {" ", "c", "b"}}, RowSpacings ->
+                    0, ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                     {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+               RowAlignments -> Center], AutoSpacing -> False,
+              ShowAutoStyles -> False], Global`ChristoffelCD[Global`a,
+              -Global`c, -Global`b], Editable -> False], " ",
+            InterpretationBox[StyleBox[GridBox[{{"dx", StyleBox[GridBox[
+                   {{"c"}, {" "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                   GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+               ColumnSpacings -> 0.05, RowAlignments -> Center],
+              AutoSpacing -> False, ShowAutoStyles -> False],
+             xAct`xTerior`dx[Global`M][Global`c], Editable -> False]}]],
+         "Output", CellID -> 131003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 131009],
+     Cell[TextData[{ButtonBox["ConnectionForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "ConnectionForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChristoffelForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChristoffelForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CurvatureFormToTensor",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CurvatureFormToTensor.nb"], None}]}],
+      "Text", CellID -> 131010]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 131033],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 131034]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 131011],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 131012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 131013],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 131014],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 131015]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

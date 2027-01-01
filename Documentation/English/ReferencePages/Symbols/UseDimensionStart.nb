@@ -1,0 +1,69 @@
+Notebook[{Cell[CellGroupData[{Cell["UseDimensionStart", "Title",
+      CellID -> 136006],
+     Cell[TextData[{Cell[BoxData[RowBox[{"UseDimensionStart", "[", "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]enables simplification of forms whose exterior degree exceeds \
+the dimension of their manifold dependencies."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 136007],
+     Cell["Dimension-based simplification is initially disabled. Enabling it \
+installs rules for declared forms, wedge products, and exterior derivatives; \
+newly defined forms are also checked.", "Text", CellID -> 136008],
+     Cell["This is a session-wide setting. Call UseDimensionStop[] to disable \
+it when finished.", "Text", CellID -> 136009], Cell["Expressions already \
+evaluated to zero cannot be recovered by disabling the setting; reevaluate \
+the original input.", "Text", CellID -> 136010]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 136018],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 136019]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 136020],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 136021],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"top", "[", "]"}], ",", "M", ",", "4"}], "]"}],
+           ";"}]}]], "Input", CellID -> 136022], Cell["The derivative of a \
+four-form vanishes in four dimensions when dimensional simplification is \
+enabled:", "Text", CellID -> 136001],
+     Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{RowBox[{"UseDimensionStart", "[", "]"}],
+              ";"}], "\[IndentingNewLine]", RowBox[{"Diff", "[",
+              RowBox[{"top", "[", "]"}], "]"}]}]], "Input",
+         CellID -> 136002], Cell[BoxData["0"], "Output", CellID -> 136003]},
+       Open]], Cell["Restore the default behavior:", "Text",
+      CellID -> 136004],
+     Cell[BoxData[RowBox[{RowBox[{"UseDimensionStop", "[", "]"}], ";"}]],
+      "Input", CellID -> 136005]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 136011],
+     Cell[TextData[{ButtonBox["UseDimensionStop", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "UseDimensionStop.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Deg",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Deg.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["DefDiffForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "DefDiffForm.nb"], None}]}], "Text",
+      CellID -> 136012]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 136035],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 136036]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 136013],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 136014]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 136015],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 136016],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 136017]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

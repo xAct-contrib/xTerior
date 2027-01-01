@@ -1,0 +1,103 @@
+Notebook[{Cell[CellGroupData[{Cell["Diff", "Title", CellID -> 106007],
+     Cell[TextData[{Cell[BoxData[RowBox[{"Diff", "[", StyleBox["form",
+             FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"],
+        "\[LineSeparator]represents the exterior derivative of form.", "\n",
+        Cell[BoxData[RowBox[{"Diff", "[", RowBox[{StyleBox["form",
+               FontSlant -> "Italic"], ",", StyleBox["covd", FontSlant ->
+                "Italic"]}], "]"}]], "InlineFormula", ScriptLevel -> 0,
+         FontWeight -> "Bold"], "\[LineSeparator]represents the exterior \
+covariant derivative associated with covd."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 106008],
+     Cell["Diff[form] is stored as Diff[form, PD]. On recent Wolfram \
+versions, the package symbol is xAct`xTerior`Diff, which is distinct from \
+System`Diff.", "Text", CellID -> 106009], Cell["Diff is linear, has exterior \
+degree +1, and applies the graded Leibniz rule to Wedge products. Ordinary \
+exterior differentiation squares to zero.", "Text", CellID -> 106010],
+     Cell["Use ChangeExtD to change a connection and UseCartan to expand \
+derivatives using structure equations or coordinate derivatives.", "Text",
+      CellID -> 106011],
+     Cell["Use Wedge, rather than Times, between forms of positive degree.",
+      "Text", CellID -> 106012]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 106020],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 106021]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 106022],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 106023],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 106024], Cell["Differentiate a wedge product:", "Text",
+      CellID -> 106001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Diff", "[", RowBox[{RowBox[{"alpha", "[",
+                "]"}], "\[Wedge]", RowBox[{"beta", "[", "]"}]}], "]"}]],
+         "Input", CellID -> 106002],
+        Cell[BoxData[RowBox[{RowBox[{"-", RowBox[{"(", RowBox[
+                 {InterpretationBox[StyleBox["alpha", AutoSpacing -> False,
+                    ShowAutoStyles -> False], Global`alpha[], Editable ->
+                    False], "\[Wedge]", InterpretationBox[StyleBox[
+                    RowBox[{"d", "[", InterpretationBox[StyleBox["beta",
+                        AutoSpacing -> False, ShowAutoStyles -> False],
+                       Global`beta[], Editable -> False], "]"}],
+                    AutoSpacing -> False, ShowAutoStyles -> False],
+                   xAct`xTerior`Diff[Global`beta[], xAct`xTensor`PD],
+                   Editable -> False]}], ")"}]}], "+",
+            RowBox[{InterpretationBox[StyleBox[RowBox[{"d", "[",
+                  InterpretationBox[StyleBox["alpha", AutoSpacing -> False,
+                    ShowAutoStyles -> False], Global`alpha[], Editable ->
+                    False], "]"}], AutoSpacing -> False, ShowAutoStyles ->
+                 False], xAct`xTerior`Diff[Global`alpha[], xAct`xTensor`PD],
+               Editable -> False], "\[Wedge]", InterpretationBox[StyleBox[
+                "beta", AutoSpacing -> False, ShowAutoStyles -> False],
+               Global`beta[], Editable -> False]}]}]], "Output",
+         CellID -> 106003]}, Open]],
+     Cell["Apply the ordinary exterior derivative twice:", "Text",
+      CellID -> 106004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Diff", "[", RowBox[{"Diff", "[",
+              RowBox[{"alpha", "[", "]"}], "]"}], "]"}]], "Input",
+         CellID -> 106005], Cell[BoxData["0"], "Output", CellID -> 106006]},
+       Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 106013],
+     Cell[TextData[{ButtonBox["ChangeExtD", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "ChangeExtD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["UseCartan",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "UseCartan.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Int",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Int.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CartanD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CartanD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["FindPotential",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "FindPotential.nb"], None}]}], "Text",
+      CellID -> 106014]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 106037],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 106038]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 106015],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 106016]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 106017],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 106018],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 106019]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

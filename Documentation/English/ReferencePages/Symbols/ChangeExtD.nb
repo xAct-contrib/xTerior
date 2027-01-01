@@ -1,0 +1,106 @@
+Notebook[{Cell[CellGroupData[{Cell["ChangeExtD", "Title", CellID -> 108004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ChangeExtD", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"], ",", StyleBox["cd2",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]rewrites \
+exterior covariant derivatives from cd1 to cd2.", "\n",
+        Cell[BoxData[RowBox[{"ChangeExtD", "[", RowBox[
+             {StyleBox["expr", FontSlant -> "Italic"], ",", StyleBox["cd1",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]rewrites \
+exterior covariant derivatives from cd1 to PD.", "\n",
+        Cell[BoxData[RowBox[{"ChangeExtD", "[", StyleBox["expr",
+             FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]rewrites \
+derivatives for all registered covariant derivatives to PD."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 108005],
+     Cell["cd1 and cd2 must be xTensor covariant derivatives. A list of \
+source derivatives may replace cd1.", "Text", CellID -> 108006],
+     Cell["Connection-form terms act on the free tensor indices of the \
+differentiated form, with a sign determined by index variance. A \
+scalar-valued form has no such tensor-index correction.", "Text",
+      CellID -> 108007]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 108015],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 108016]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 108017],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 108018],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"omega", "[", "a", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}]}]], "Input", CellID -> 108019],
+     Cell[
+      "Expand a covariant exterior derivative of a vector-valued one-form:",
+      "Text", CellID -> 108001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ChangeExtD", "[", RowBox[
+             {RowBox[{"Diff", "[", RowBox[{RowBox[{"omega", "[", "a", "]"}],
+                  ",", "CD"}], "]"}], ",", "CD", ",", "PD"}], "]"}]],
+         "Input", CellID -> 108002],
+        Cell[BoxData[RowBox[{InterpretationBox[StyleBox[RowBox[{"d", "[",
+                InterpretationBox[StyleBox[GridBox[{{"omega", StyleBox[
+                      GridBox[{{"a"}, {" "}}, RowSpacings -> 0,
+                       ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                         {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                   RowAlignments -> Center], AutoSpacing -> False,
+                  ShowAutoStyles -> False], Global`omega[Global`a],
+                 Editable -> False], "]"}], AutoSpacing -> False,
+              ShowAutoStyles -> False], xAct`xTerior`Diff[Global`omega[
+               Global`a], xAct`xTensor`PD], Editable -> False], "+",
+            RowBox[{InterpretationBox[StyleBox[GridBox[
+                 {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                    GridBox[{{"a", " "}, {" ", "b"}}, RowSpacings -> 0,
+                     ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                       {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                 RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                 Global`CD][Global`a, -Global`b], Editable -> False],
+              "\[Wedge]", InterpretationBox[StyleBox[GridBox[
+                 {{"omega", StyleBox[GridBox[{{"b"}, {" "}}, RowSpacings ->
+                      0, ColumnSpacings -> 0.05, GridFrameMargins ->
+                      {{0, 0}, {0, 0}}], FontSize -> 9]}}, ColumnSpacings ->
+                  0.05, RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], Global`omega[Global`b], Editable ->
+                False]}]}]], "Output", CellID -> 108003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 108008],
+     Cell[TextData[{ButtonBox["Diff", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "Diff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ConnectionForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ConnectionForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChristoffelForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChristoffelForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChangeGenCovD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChangeGenCovD.nb"], None}]}], "Text",
+      CellID -> 108009]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 108032],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 108033]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 108010],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 108011]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 108012],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 108013],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 108014]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

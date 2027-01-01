@@ -1,0 +1,83 @@
+Notebook[{Cell[CellGroupData[{Cell["UseStokes", "Title", CellID -> 139007],
+     Cell[TextData[{Cell[BoxData[RowBox[{"UseStokes", "[", StyleBox["expr",
+             FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]replaces \
+integrals of ordinary exterior derivatives by boundary integrals.", "\n",
+        Cell[BoxData[RowBox[{"UseStokes", "[", RowBox[
+             {StyleBox["expr", FontSlant -> "Italic"], ",", StyleBox["mani",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]restricts \
+the forward transformation to integrals over mani.", "\n",
+        Cell[BoxData[RowBox[{"UseStokes", "[", RowBox[
+             {StyleBox["expr", FontSlant -> "Italic"], ",", StyleBox["form",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]turns \
+boundary integrals of the specified form into integrals of its exterior \
+derivative."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 139008], Cell["The forward rule replaces \
+FormIntegrate[Diff[form, PD], mani] with FormIntegrate[form, \
+ManifoldBoundary[mani]].", "Text", CellID -> 139009],
+     Cell["The second argument is interpreted as a manifold when ManifoldQ \
+returns True; otherwise it selects the form for the reverse transformation.",
+      "Text", CellID -> 139010], Cell["Use xTensor's ManifoldBoundary \
+notation for the boundary. The transformation is symbolic and does not check \
+analytic hypotheses of Stokes' theorem.", "Text", CellID -> 139011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 139019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 139020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 139021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 139022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"eta", "[", "]"}], ",", "M", ",", "3"}], "]"}],
+           ";"}]}]], "Input", CellID -> 139023],
+     Cell["Turn a bulk integral into a boundary integral:", "Text",
+      CellID -> 139001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"boundaryIntegral", "=",
+            RowBox[{"UseStokes", "[", RowBox[{RowBox[{"FormIntegrate", "[",
+                  RowBox[{RowBox[{"Diff", "[", RowBox[{"eta", "[", "]"}],
+                      "]"}], ",", "M"}], "]"}], ",", "M"}], "]"}]}]],
+         "Input", CellID -> 139002],
+        Cell[BoxData[RowBox[{SubscriptBox["\[Integral]",
+             RowBox[{"\[PartialD]", "M"}]], InterpretationBox[
+             StyleBox["eta", AutoSpacing -> False, ShowAutoStyles -> False],
+             Global`eta[], Editable -> False]}]], "Output",
+         CellID -> 139003]}, Open]],
+     Cell["Reverse the transformation for the same form:", "Text",
+      CellID -> 139004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"UseStokes", "[", RowBox[{"boundaryIntegral",
+              ",", RowBox[{"eta", "[", "]"}]}], "]"}]], "Input",
+         CellID -> 139005], Cell[BoxData[RowBox[{SubscriptBox["\[Integral]",
+             "M"], InterpretationBox[StyleBox[RowBox[{"d", "[",
+                InterpretationBox[StyleBox["eta", AutoSpacing -> False,
+                  ShowAutoStyles -> False], Global`eta[], Editable -> False],
+                "]"}], AutoSpacing -> False, ShowAutoStyles -> False],
+             xAct`xTerior`Diff[Global`eta[], xAct`xTensor`PD],
+             Editable -> False]}]], "Output", CellID -> 139006]}, Open]]},
+    Open]], Cell[CellGroupData[{Cell["See Also", "Subsection",
+      CellID -> 139012], Cell[TextData[{ButtonBox["FormIntegrate",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "FormIntegrate.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}]}], "Text",
+      CellID -> 139013]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 139014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 139015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 139016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 139017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 139018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

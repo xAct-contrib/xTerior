@@ -1,0 +1,82 @@
+Notebook[{Cell[CellGroupData[{Cell["ExpandKoszul", "Title",
+      CellID -> 124004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ExpandKoszul", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"], ",", StyleBox["cd2",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]expands \
+Koszul derivatives of frame and coframe elements into Christoffel tensors \
+relating cd1 and cd2."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 124005], Cell["The supported frame/coframe pairs are eFrame \
+with Coframe and PDFrame with dx.", "Text", CellID -> 124006],
+     Cell["Use GiveSymbol[Koszul, cd1] to construct the generated Koszul \
+operator. Supply both covariant derivatives explicitly.", "Text",
+      CellID -> 124007]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 124015],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 124016]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 124017],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 124018],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 124019],
+     Cell["Expand the derivative of a coframe element:", "Text",
+      CellID -> 124001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ExpandKoszul", "[",
+            RowBox[{RowBox[{RowBox[{RowBox[{"GiveSymbol", "[", RowBox[
+                     {"Koszul", ",", "CD"}], "]"}], "[", RowBox[
+                   {RowBox[{"eFrame", "[", "M", "]"}], "[", RowBox[
+                     {"-", "a"}], "]"}], "]"}], "[", RowBox[
+                 {RowBox[{"Coframe", "[", "M", "]"}], "[", "b", "]"}], "]"}],
+              ",", "CD", ",", "PD"}], "]"}]], "Input", CellID -> 124002],
+        Cell[BoxData[RowBox[{RowBox[{"-", InterpretationBox[StyleBox[
+                GridBox[{{"\[CapitalGamma][\[EmptyDownTriangle]]",
+                   StyleBox[GridBox[{{"b", " ", " "}, {" ", "a", "c"}},
+                     RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               Global`ChristoffelCD[Global`b, -Global`a, -Global`c],
+               Editable -> False]}], " ", InterpretationBox[
+             StyleBox[GridBox[{{"\[Theta]", StyleBox[GridBox[{{"c"}, {" "}},
+                   RowSpacings -> 0, ColumnSpacings -> 0.05,
+                   GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+               ColumnSpacings -> 0.05, RowAlignments -> Center],
+              AutoSpacing -> False, ShowAutoStyles -> False],
+             xAct`xTerior`Coframe[Global`M][Global`c], Editable -> False]}]],
+         "Output", CellID -> 124003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 124008],
+     Cell[TextData[{ButtonBox["Koszul", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "Koszul.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ExpandCovD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ExpandCovD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["eFrame",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "eFrame.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Coframe",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Coframe.nb"], None}]}], "Text",
+      CellID -> 124009]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 124010],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 124011]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 124012],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 124013],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 124014]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

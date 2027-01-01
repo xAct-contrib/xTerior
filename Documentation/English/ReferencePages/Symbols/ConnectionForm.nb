@@ -1,0 +1,94 @@
+Notebook[{Cell[CellGroupData[{Cell["ConnectionForm", "Title",
+      CellID -> 127007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"ConnectionForm", "[",
+              RowBox[{StyleBox["covd", FontSlant -> "Italic"], ",",
+                StyleBox["vbundle", FontSlant -> "Italic"]}], "]"}], "[",
+            RowBox[{StyleBox["a", FontSlant -> "Italic"], ",",
+              RowBox[{"-", StyleBox["b", FontSlant -> "Italic"]}]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]represents the connection one-form for covd acting on \
+vbundle.", "\n", Cell[BoxData[RowBox[{RowBox[{"ConnectionForm", "[",
+              RowBox[{StyleBox["cd1", FontSlant -> "Italic"], ",",
+                StyleBox["cd2", FontSlant -> "Italic"], ",", StyleBox[
+                 "vbundle", FontSlant -> "Italic"]}], "]"}], "[",
+            RowBox[{StyleBox["a", FontSlant -> "Italic"], ",",
+              RowBox[{"-", StyleBox["b", FontSlant -> "Italic"]}]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]gives the difference of the two connection one-forms."}],
+      "Text", CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 127008],
+     Cell["The two explicit tensor indices belong to vbundle; exterior degree \
+is one.", "Text", CellID -> 127009], Cell["For the tangent bundle of \
+ManifoldOfCovD[covd], ConnectionForm automatically becomes \
+ChristoffelForm[covd]. ConnectionForm[PD, vbundle] is Zero.", "Text",
+      CellID -> 127010], Cell["Use ConnectionFormToTensor to insert a chosen \
+coframe and express the form through connection coefficients.", "Text",
+      CellID -> 127011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 127019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 127020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 127021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 127022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 127023],
+     Cell["A tangent-bundle connection form becomes a Christoffel form:",
+      "Text", CellID -> 127001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"ConnectionForm", "[", RowBox[{"CD",
+                ",", "TangentM"}], "]"}], "[", RowBox[{"a", ",",
+              RowBox[{"-", "b"}]}], "]"}]], "Input", CellID -> 127002],
+        Cell[BoxData[InterpretationBox[StyleBox[GridBox[
+             {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                GridBox[{{"a", " "}, {" ", "b"}}, RowSpacings -> 0,
+                 ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                   {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+             RowAlignments -> Center], AutoSpacing -> False,
+            ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[Global`CD][
+            Global`a, -Global`b], Editable -> False]], "Output",
+         CellID -> 127003]}, Open]], Cell["Inspect its exterior degree:",
+      "Text", CellID -> 127004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Deg", "[", RowBox[{RowBox[{"ConnectionForm",
+                "[", RowBox[{"CD", ",", "TangentM"}], "]"}], "[",
+              RowBox[{"a", ",", RowBox[{"-", "b"}]}], "]"}], "]"}]], "Input",
+         CellID -> 127005], Cell[BoxData["1"], "Output", CellID -> 127006]},
+       Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 127012],
+     Cell[TextData[{ButtonBox["ChristoffelForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "ChristoffelForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CurvatureForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CurvatureForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ConnectionFormToTensor",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ConnectionFormToTensor.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChangeExtD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChangeExtD.nb"], None}]}], "Text",
+      CellID -> 127013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 127036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 127037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 127014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 127015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 127016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 127017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 127018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

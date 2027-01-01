@@ -1,0 +1,67 @@
+Notebook[{Cell[CellGroupData[{Cell["FormIntegrate", "Title",
+      CellID -> 138007],
+     Cell[TextData[{Cell[BoxData[RowBox[{"FormIntegrate", "[",
+            RowBox[{StyleBox["form", FontSlant -> "Italic"], ",",
+              StyleBox["mani", FontSlant -> "Italic"]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]symbolically represents the integral of the top-degree form \
+form over mani."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 138008], Cell["The exterior degree of form must equal \
+DimOfManifold[mani]. Incompatible degrees generate FormIntegrate::dim.",
+      "Text", CellID -> 138009], Cell["This is an inert integral \
+representation, not a coordinate quadrature routine. The integral is linear \
+over sums, and its exterior degree is zero.", "Text", CellID -> 138010],
+     Cell["Integration over EmptyManifold gives zero. Use UseStokes to \
+transform integrals of exact forms to boundary integrals.", "Text",
+      CellID -> 138011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 138019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 138020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 138021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 138022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"top", "[", "]"}], ",", "M", ",", "4"}], "]"}],
+           ";"}]}]], "Input", CellID -> 138023],
+     Cell["Represent an integral of a four-form:", "Text", CellID -> 138001],
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"FormIntegrate", "[",
+            RowBox[{RowBox[{"top", "[", "]"}], ",", "M"}], "]"}]], "Input",
+         CellID -> 138002], Cell[BoxData[RowBox[{SubscriptBox["\[Integral]",
+             "M"], InterpretationBox[StyleBox["top", AutoSpacing -> False,
+              ShowAutoStyles -> False], Global`top[], Editable -> False]}]],
+         "Output", CellID -> 138003]}, Open]],
+     Cell["The integral has exterior degree zero:", "Text",
+      CellID -> 138004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Deg", "[", RowBox[{"FormIntegrate", "[",
+              RowBox[{RowBox[{"top", "[", "]"}], ",", "M"}], "]"}], "]"}]],
+         "Input", CellID -> 138005], Cell[BoxData["0"], "Output",
+         CellID -> 138006]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 138012],
+     Cell[TextData[{ButtonBox["UseStokes", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "UseStokes.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Deg",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Deg.nb"], None}]}], "Text",
+      CellID -> 138013]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 138014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 138015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 138016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 138017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 138018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

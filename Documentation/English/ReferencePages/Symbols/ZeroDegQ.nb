@@ -1,0 +1,67 @@
+Notebook[{Cell[CellGroupData[{Cell["ZeroDegQ", "Title", CellID -> 104007],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ZeroDegQ", "[", StyleBox["expr",
+             FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]is the \
+declared predicate for testing whether expr has exterior degree zero."}],
+      "Text", CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 104008],
+     Cell["In the supplied xTerior 0.9.1 source, this symbol has a usage \
+message but no evaluation definitions. It therefore does not currently return \
+True or False.", "Text", CellID -> 104009],
+     Cell[
+      "Use TrueQ[Deg[expr] == 0] for a degree-zero test with this version.",
+      "Text", CellID -> 104010]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 104018],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 104019]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 104020],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 104021],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 104022],
+     Cell["The declared predicate stays unevaluated in this version:",
+      "Text", CellID -> 104001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ZeroDegQ", "[", RowBox[{"alpha", "[", "]"}],
+            "]"}]], "Input", CellID -> 104002],
+        Cell[BoxData[RowBox[{"ZeroDegQ", "[", InterpretationBox[
+             StyleBox["alpha", AutoSpacing -> False, ShowAutoStyles ->
+               False], Global`alpha[], Editable -> False], "]"}]], "Output",
+         CellID -> 104003]}, Open]],
+     Cell["Test the exterior degree directly:", "Text", CellID -> 104004],
+     Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"TrueQ", "[",
+                RowBox[{RowBox[{"Deg", "[", "1", "]"}], "\[Equal]", "0"}],
+                "]"}], ",", RowBox[{"TrueQ", "[", RowBox[{RowBox[{"Deg", "[",
+                    RowBox[{"alpha", "[", "]"}], "]"}], "\[Equal]", "0"}],
+                "]"}]}], "}"}]], "Input", CellID -> 104005],
+        Cell[BoxData[RowBox[{"{", RowBox[{"True", ",", "False"}], "}"}]],
+         "Output", CellID -> 104006]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 104011],
+     Cell[TextData[{ButtonBox["Deg", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "Deg.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["DefDiffForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "DefDiffForm.nb"], None}]}], "Text",
+      CellID -> 104012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 104013],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 104014]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 104015],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 104016],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 104017]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

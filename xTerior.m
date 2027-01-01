@@ -83,6 +83,10 @@ If[Unevaluated[xAct`xCore`Private`$LastPackage]===xAct`xCore`Private`$LastPackag
 
 
 (* ::Input::Initialization:: *)
+xAct`xTerior`Diff;
+
+
+(* ::Input::Initialization:: *)
 BeginPackage["xAct`xTerior`",{"xAct`xCoba`","xAct`xTensor`","xAct`xPerm`","xAct`xCore`"}]
 
 
@@ -159,7 +163,7 @@ dx::usage="dx[mani] represents a holonomic co-frame in the manifold mani.";
 PDFrame::usage="PDFrame[mani] represents a holonomic frame in the manifold mani.";
 eFrame::usage="eFrame[mani] represents a frame in the manifold mani.";
 (* Koszul connection *)
-Koszul::usage="Koszul is the head used to introduce the Koszul operator. The latter is constructed by appending this head to the xTensor symbol used to represent a covariant derivative";
+Koszul::usage="Koszul is the head used to introduce the Koszul operator. The latter is constructed by prepending this head to the xTensor symbol used to represent a covariant derivative";
 ExpandKoszul::usage="ExpandKoszul[expr,cd1,cd2] expands Koszul derivations of frame or co-frame elements with respect to cd1 into Christoffel tensors relating the covariant derivatives cd1 and cd2";
 ExpandCovD::usage="ExpandCovD[expr,cd,chart] expands all the generalized covariant derivatives of rank 1 tensors in terms of the Koszul derivatives with respect to elements of a holonomic frame associated to a coordinate chart";
 (* The connection 1-form *)
@@ -189,10 +193,6 @@ UseStokes::usage="UseStokes[expr, M] converts subexpressions FormIntegrate[Diff[
 
 (* ::Input::Initialization:: *)
 Begin["`Private`"]
-
-
-(* ::Input::Initialization:: *)
-$ContextPath
 
 
 (* ::Input::Initialization:: *)
@@ -803,6 +803,8 @@ xTension["xCoba`",DefChart,"End"]:=setKoszulValue;
 
 (* ::Input::Initialization:: *)
 defKoszulCovD[covd_?CovDQ[_],__]:=With[{covdsymbol=GiveSymbol[Koszul,covd],covdsymbolf=GiveSymbol[CovD,covd]},
+(* Leibniz rule for Wedge *)
+covd[ind_][scalar_Wedge]:=Sum[MapAt[covd[ind][#]&,scalar,i],{i,1,Length[scalar]}];
 xAct`xTerior`Private`DefGradedDerivation[covdsymbol[v_],CircleTimes,0,PrintAs->Last@SymbolOfCovD[covd],Master->covd];
 DefInertHead[covdsymbolf,PrintAs->Last@SymbolOfCovD[covd],LinearQ->True,Master->covd];
 HoldPattern[covdsymbol[v_][expr_?ConstantQ]]:=0;
@@ -811,6 +813,7 @@ HoldPattern[covdsymbol[v_][expr1_ expr2_]]:=expr2 covdsymbol[v][expr1]+expr1 cov
 HoldPattern[covdsymbolf[expr_?ConstantQ]]:=0;
 HoldPattern[covdsymbolf[expr_]]:=Diff[expr]/;Grade[expr,CircleTimes]===0;
  HoldPattern[covdsymbolf[expr1_ expr2_]]:=CircleTimes[covdsymbolf[expr1],expr2]+CircleTimes[covdsymbolf[expr2],expr1];
+HoldPattern[covdsymbolf[CircleTimes[expr1_,expr2_]]]:=CircleTimes[covdsymbolf[expr1],expr2]+CircleTimes[expr1,covdsymbolf[expr2]];
 CircleTimes/:HoldPattern@Grade[covdsymbolf[expr_],CircleTimes]:=Grade[expr,CircleTimes]+1;
 Wedge/:HoldPattern[Grade[covdsymbolf[expr_],Wedge]]:=Grade[expr,Wedge]+1;
 CircleTimes/:HoldPattern[Grade[covdsymbolf[expr_],CircleTimes]]:=Grade[expr,CircleTimes]+1;
@@ -1118,7 +1121,7 @@ UseCartan[expr_,PD]:=(expr/.Diff@expr1_:>Module[{a=DummyIn/@(Tangent/@ManifoldsO
 UseCartan[expr_,covd_]:=With[{metric=MetricOfCovD[covd],basis=BasisOfCovD[covd]},
 expr/.Flatten@
 (* Exterior derivative of the coframe *)
-{HoldPattern[Diff[Coframe[mani_][ind_?UpIndexQ],PD]]:>Module[{a=DummyIn@VBundleOfIndex@ind},If[TorsionQ@covd,-ConnectionForm[covd,VBundleOfIndex@ind][ind,-a]\[Wedge]Coframe[mani][a]+TorsionForm[covd][ind],-ConnectionForm[covd,VBundleOfIndex@ind][ind,-a]\[Wedge]Coframe[mani][a]]],
+{HoldPattern[Diff[Coframe[mani_][ind_?UpIndexQ],PD]]:>Module[{a=DummyIn@VBundleOfIndex@ind},If[TorsionQ@covd,-Wedge[ConnectionForm[covd,VBundleOfIndex@ind][ind,-a],Coframe[mani][a]]+TorsionForm[covd][ind],-Wedge[ConnectionForm[covd,VBundleOfIndex@ind][ind,-a],Coframe[mani][a]]]],
 (* Exterior derivative of the connection *)
 HoldPattern[Diff[(connection:(ConnectionForm|ChristoffelForm))[covd,vbundle_:Tangent@ManifoldOfCovD@covd][a1_?UpIndexQ,-a2_],PD]]:>Module[{a=DummyIn@VBundleOfIndex@a1},CurvatureForm[covd,vbundle][a1,-a2]-connection[covd,vbundle][a1,-a]\[Wedge]connection[covd,vbundle][a,-a2]],
 (* Exterior derivative of the torsion *)

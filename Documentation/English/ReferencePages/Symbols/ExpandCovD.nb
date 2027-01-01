@@ -1,0 +1,195 @@
+Notebook[{Cell[CellGroupData[{Cell["ExpandCovD", "Title", CellID -> 125004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ExpandCovD", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["covd", FontSlant -> "Italic"], ",", StyleBox["chart",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]expands \
+index-free covariant derivatives of tensor-product degree one using the \
+coordinate frame of chart."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 125005], Cell["DefCovD creates the index-free derivative \
+GiveSymbol[CovD, covd], distinct from the indexed operator covd[-a].",
+      "Text", CellID -> 125006], Cell["Each supported derivative becomes a \
+sum of dx[mani][{i, chart}] CircleTimes a Koszul derivative along \
+PDFrame[mani][{i, -chart}].", "Text", CellID -> 125007],
+     Cell["chart must be an xCoba chart. The expansion rule requires degree \
+one with respect to CircleTimes.", "Text", CellID -> 125008]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 125016],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 125017]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 125018],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 125019],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefChart", "[",
+             RowBox[{"ch", ",", "M", ",", RowBox[{"{", RowBox[{"1", ",", "2",
+                   ",", "3", ",", "4"}], "}"}], ",", RowBox[{"{",
+                 RowBox[{RowBox[{"x1", "[", "]"}], ",", RowBox[{"x2", "[",
+                     "]"}], ",", RowBox[{"x3", "[", "]"}], ",", RowBox[
+                    {"x4", "[", "]"}]}], "}"}]}], "]"}], ";"}]}]], "Input",
+      CellID -> 125020], Cell["Expand the generalized derivative of a coframe \
+element in a coordinate chart:", "Text", CellID -> 125001],
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"ExpandCovD", "[",
+            RowBox[{RowBox[{RowBox[{"GiveSymbol", "[", RowBox[{"CovD", ",",
+                    "CD"}], "]"}], "[", RowBox[{RowBox[{"dx", "[", "M",
+                    "]"}], "[", "a", "]"}], "]"}], ",", "CD", ",", "ch"}],
+            "]"}]], "Input", CellID -> 125002],
+        Cell[BoxData[RowBox[{RowBox[{InterpretationBox[StyleBox[
+                GridBox[{{"dx", StyleBox[GridBox[
+                     {{"\!\(\*StyleBox[\"1\",FontColor->RGBColor[1., 0., \
+0.]]\)"}, {" "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`dx[Global`M][{1, Global`ch}], Editable -> False],
+              "\[CircleTimes]", InterpretationBox[StyleBox[RowBox[
+                 {SubscriptBox["\[EmptyDownTriangle]", InterpretationBox[
+                    StyleBox[GridBox[
+                      {{
+                        "\!\(\*FractionBox[\(\[PartialD]\),\(\[PartialD]x\)]\
+\)", StyleBox[GridBox[{{" "}, {
+                          "\!\(\*StyleBox[\"1\",FontColor->RGBColor[1., 0., \
+0.]]\)"}}, RowSpacings -> 0, ColumnSpacings -> 0.05, GridFrameMargins ->
+                          {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                      ColumnSpacings -> 0.05, RowAlignments -> Center],
+                     AutoSpacing -> False, ShowAutoStyles -> False],
+                    xAct`xTerior`PDFrame[Global`M][{1, -Global`ch}],
+                    Editable -> False]], "[", InterpretationBox[StyleBox[
+                    GridBox[{{"dx", StyleBox[GridBox[{{"a"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`dx[Global`M][Global`a], Editable ->
+                    False], "]"}], AutoSpacing -> False, ShowAutoStyles ->
+                 False], Global`KoszulCD[xAct`xTerior`PDFrame[Global`M][
+                  {1, -Global`ch}]][xAct`xTerior`dx[Global`M][Global`a]],
+               Editable -> False]}], "+", RowBox[{InterpretationBox[StyleBox[
+                GridBox[{{"dx", StyleBox[GridBox[
+                     {{"\!\(\*StyleBox[\"2\",FontColor->RGBColor[1., 0., \
+0.]]\)"}, {" "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`dx[Global`M][{2, Global`ch}], Editable -> False],
+              "\[CircleTimes]", InterpretationBox[StyleBox[RowBox[
+                 {SubscriptBox["\[EmptyDownTriangle]", InterpretationBox[
+                    StyleBox[GridBox[
+                      {{
+                        "\!\(\*FractionBox[\(\[PartialD]\),\(\[PartialD]x\)]\
+\)", StyleBox[GridBox[{{" "}, {
+                          "\!\(\*StyleBox[\"2\",FontColor->RGBColor[1., 0., \
+0.]]\)"}}, RowSpacings -> 0, ColumnSpacings -> 0.05, GridFrameMargins ->
+                          {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                      ColumnSpacings -> 0.05, RowAlignments -> Center],
+                     AutoSpacing -> False, ShowAutoStyles -> False],
+                    xAct`xTerior`PDFrame[Global`M][{2, -Global`ch}],
+                    Editable -> False]], "[", InterpretationBox[StyleBox[
+                    GridBox[{{"dx", StyleBox[GridBox[{{"a"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`dx[Global`M][Global`a], Editable ->
+                    False], "]"}], AutoSpacing -> False, ShowAutoStyles ->
+                 False], Global`KoszulCD[xAct`xTerior`PDFrame[Global`M][
+                  {2, -Global`ch}]][xAct`xTerior`dx[Global`M][Global`a]],
+               Editable -> False]}], "+", RowBox[{InterpretationBox[StyleBox[
+                GridBox[{{"dx", StyleBox[GridBox[
+                     {{"\!\(\*StyleBox[\"3\",FontColor->RGBColor[1., 0., \
+0.]]\)"}, {" "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`dx[Global`M][{3, Global`ch}], Editable -> False],
+              "\[CircleTimes]", InterpretationBox[StyleBox[RowBox[
+                 {SubscriptBox["\[EmptyDownTriangle]", InterpretationBox[
+                    StyleBox[GridBox[
+                      {{
+                        "\!\(\*FractionBox[\(\[PartialD]\),\(\[PartialD]x\)]\
+\)", StyleBox[GridBox[{{" "}, {
+                          "\!\(\*StyleBox[\"3\",FontColor->RGBColor[1., 0., \
+0.]]\)"}}, RowSpacings -> 0, ColumnSpacings -> 0.05, GridFrameMargins ->
+                          {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                      ColumnSpacings -> 0.05, RowAlignments -> Center],
+                     AutoSpacing -> False, ShowAutoStyles -> False],
+                    xAct`xTerior`PDFrame[Global`M][{3, -Global`ch}],
+                    Editable -> False]], "[", InterpretationBox[StyleBox[
+                    GridBox[{{"dx", StyleBox[GridBox[{{"a"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`dx[Global`M][Global`a], Editable ->
+                    False], "]"}], AutoSpacing -> False, ShowAutoStyles ->
+                 False], Global`KoszulCD[xAct`xTerior`PDFrame[Global`M][
+                  {3, -Global`ch}]][xAct`xTerior`dx[Global`M][Global`a]],
+               Editable -> False]}], "+", RowBox[{InterpretationBox[StyleBox[
+                GridBox[{{"dx", StyleBox[GridBox[
+                     {{"\!\(\*StyleBox[\"4\",FontColor->RGBColor[1., 0., \
+0.]]\)"}, {" "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`dx[Global`M][{4, Global`ch}], Editable -> False],
+              "\[CircleTimes]", InterpretationBox[StyleBox[RowBox[
+                 {SubscriptBox["\[EmptyDownTriangle]", InterpretationBox[
+                    StyleBox[GridBox[
+                      {{
+                        "\!\(\*FractionBox[\(\[PartialD]\),\(\[PartialD]x\)]\
+\)", StyleBox[GridBox[{{" "}, {
+                          "\!\(\*StyleBox[\"4\",FontColor->RGBColor[1., 0., \
+0.]]\)"}}, RowSpacings -> 0, ColumnSpacings -> 0.05, GridFrameMargins ->
+                          {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                      ColumnSpacings -> 0.05, RowAlignments -> Center],
+                     AutoSpacing -> False, ShowAutoStyles -> False],
+                    xAct`xTerior`PDFrame[Global`M][{4, -Global`ch}],
+                    Editable -> False]], "[", InterpretationBox[StyleBox[
+                    GridBox[{{"dx", StyleBox[GridBox[{{"a"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`dx[Global`M][Global`a], Editable ->
+                    False], "]"}], AutoSpacing -> False, ShowAutoStyles ->
+                 False], Global`KoszulCD[xAct`xTerior`PDFrame[Global`M][
+                  {4, -Global`ch}]][xAct`xTerior`dx[Global`M][Global`a]],
+               Editable -> False]}]}]], "Output", CellID -> 125003]},
+       Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 125009],
+     Cell[TextData[{ButtonBox["ChangeGenCovD", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "ChangeGenCovD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Koszul",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Koszul.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ExpandKoszul",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ExpandKoszul.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["PDFrame",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "PDFrame.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["dx",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "dx.nb"], None}]}], "Text",
+      CellID -> 125010]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 125011],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 125012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 125013],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 125014],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 125015]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

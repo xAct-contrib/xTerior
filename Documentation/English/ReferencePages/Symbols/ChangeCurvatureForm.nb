@@ -1,0 +1,108 @@
+Notebook[{Cell[CellGroupData[{Cell["ChangeCurvatureForm", "Title",
+      CellID -> 133004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ChangeCurvatureForm", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"], ",", StyleBox["cd2",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]rewrites \
+curvature forms for cd1 using the target connection cd2.", "\n",
+        Cell[BoxData[RowBox[{"ChangeCurvatureForm", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"],
+        "\[LineSeparator]uses PD as the target connection."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 133005],
+     Cell["The result involves the target curvature, the exterior derivative \
+of a connection form, and a wedge product of connection forms.", "Text",
+      CellID -> 133006], Cell["A list may replace cd1. \
+ChangeCurvatureForm[expr] processes the registered covariant derivatives.",
+      "Text", CellID -> 133007], Cell["For RiemannForm, the supplied \
+implementation constructs ChristoffelForm[cd1, cd2], which reduces to \
+ChristoffelForm[cd1] instead of a connection difference. Use the PD-target \
+example below; a change between two nontrivial tangent-bundle connections \
+requires independent verification.", "Text", CellID -> 133008]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 133016],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 133017]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 133018],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 133019],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 133020],
+     Cell[
+      "Write the curvature in terms of the connection form relative to PD:",
+      "Text", CellID -> 133001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ChangeCurvatureForm", "[",
+            RowBox[{RowBox[{RowBox[{"RiemannForm", "[", "CD", "]"}], "[",
+                RowBox[{"a", ",", RowBox[{"-", "b"}]}], "]"}], ",", "CD",
+              ",", "PD"}], "]"}]], "Input", CellID -> 133002],
+        Cell[BoxData[RowBox[{InterpretationBox[StyleBox[RowBox[{"d", "[",
+                InterpretationBox[StyleBox[GridBox[
+                   {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                      GridBox[{{"a", " "}, {" ", "b"}}, RowSpacings -> 0,
+                       ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                         {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                   RowAlignments -> Center], AutoSpacing -> False,
+                  ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                   Global`CD][Global`a, -Global`b], Editable -> False],
+                "]"}], AutoSpacing -> False, ShowAutoStyles -> False],
+             xAct`xTerior`Diff[xAct`xTerior`ChristoffelForm[Global`CD][
+               Global`a, -Global`b], xAct`xTensor`PD], Editable -> False],
+            "+", RowBox[{InterpretationBox[StyleBox[GridBox[
+                 {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                    GridBox[{{"a", " "}, {" ", "c"}}, RowSpacings -> 0,
+                     ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                       {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                 RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                 Global`CD][Global`a, -Global`c], Editable -> False],
+              "\[Wedge]", InterpretationBox[StyleBox[GridBox[
+                 {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                    GridBox[{{"c", " "}, {" ", "b"}}, RowSpacings -> 0,
+                     ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                       {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                 RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                 Global`CD][Global`c, -Global`b], Editable -> False]}]}]],
+         "Output", CellID -> 133003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 133009],
+     Cell[TextData[{ButtonBox["CurvatureForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "CurvatureForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["RiemannForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "RiemannForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ConnectionForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ConnectionForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["UseCartan",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "UseCartan.nb"], None}]}], "Text",
+      CellID -> 133010]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 133033],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 133034]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 133011],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 133012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 133013],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 133014],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 133015]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

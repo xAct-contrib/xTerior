@@ -1,0 +1,96 @@
+Notebook[{Cell[CellGroupData[{Cell["RiemannForm", "Title", CellID -> 130007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"RiemannForm", "[",
+              StyleBox["covd", FontSlant -> "Italic"], "]"}], "[",
+            RowBox[{StyleBox["a", FontSlant -> "Italic"], ",",
+              RowBox[{"-", StyleBox["b", FontSlant -> "Italic"]}]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]represents the curvature two-form of covd on the tangent \
+bundle."}], "Text", CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 130008],
+     Cell["Its exterior degree is two. The two tensor indices refer to the \
+tangent bundle of ManifoldOfCovD[covd].", "Text", CellID -> 130009],
+     Cell["CurvatureForm[covd, Tangent[ManifoldOfCovD[covd]]] automatically \
+reduces to this head. RiemannForm[PD] is Zero.", "Text", CellID -> 130010],
+     Cell["CurvatureFormToTensor expresses the form using the Riemann tensor \
+and coframe wedges, respecting $RiemannSign.", "Text", CellID -> 130011]},
+    Open]], Cell[CellGroupData[{Cell["Load xTerior", "Section",
+      CellID -> 130019], Cell[BoxData[RowBox[{"Needs", "[",
+         "\"xAct`xTerior`\"", "]"}]], "Input", CellID -> 130020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 130021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 130022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 130023], Cell["Inspect the curvature degree:",
+      "Text", CellID -> 130001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Deg", "[", RowBox[{RowBox[{"RiemannForm", "[",
+                "CD", "]"}], "[", RowBox[{"a", ",", RowBox[{"-", "b"}]}],
+              "]"}], "]"}]], "Input", CellID -> 130002],
+        Cell[BoxData["2"], "Output", CellID -> 130003]}, Open]],
+     Cell["Expand the curvature two-form:", "Text", CellID -> 130004],
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"CurvatureFormToTensor", "[",
+            RowBox[{RowBox[{RowBox[{"RiemannForm", "[", "CD", "]"}], "[",
+                RowBox[{"a", ",", RowBox[{"-", "b"}]}], "]"}], ",",
+              "Coframe"}], "]"}]], "Input", CellID -> 130005],
+        Cell[BoxData[RowBox[{RowBox[{"-", FractionBox["1", "2"]}], " ",
+            InterpretationBox[StyleBox[GridBox[{{"R[\[EmptyDownTriangle]]",
+                 StyleBox[GridBox[{{" ", " ", " ", "a"}, {"c", "d", "b",
+                     " "}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                   GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+               ColumnSpacings -> 0.05, RowAlignments -> Center],
+              AutoSpacing -> False, ShowAutoStyles -> False],
+             Global`RiemannCD[-Global`c, -Global`d, -Global`b, Global`a],
+             Editable -> False], " ", RowBox[{InterpretationBox[StyleBox[
+                GridBox[{{"\[Theta]", StyleBox[GridBox[{{"c"}, {" "}},
+                     RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`Coframe[Global`M][Global`c], Editable -> False],
+              "\[Wedge]", InterpretationBox[StyleBox[GridBox[
+                 {{"\[Theta]", StyleBox[GridBox[{{"d"}, {" "}},
+                     RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`Coframe[Global`M][Global`d], Editable ->
+                False]}]}]], "Output", CellID -> 130006]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 130012],
+     Cell[TextData[{ButtonBox["CurvatureForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "CurvatureForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CurvatureFormToTensor",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CurvatureFormToTensor.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChristoffelForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChristoffelForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChangeCurvatureForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChangeCurvatureForm.nb"], None}]}], "Text",
+      CellID -> 130013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 130036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 130037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 130014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 130015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 130016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 130017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 130018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

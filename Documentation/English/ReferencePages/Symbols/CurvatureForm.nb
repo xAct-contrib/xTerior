@@ -1,0 +1,86 @@
+Notebook[{Cell[CellGroupData[{Cell["CurvatureForm", "Title",
+      CellID -> 128007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"CurvatureForm", "[",
+              RowBox[{StyleBox["covd", FontSlant -> "Italic"], ",",
+                StyleBox["vbundle", FontSlant -> "Italic"]}], "]"}], "[",
+            RowBox[{StyleBox["a", FontSlant -> "Italic"], ",",
+              RowBox[{"-", StyleBox["b", FontSlant -> "Italic"]}]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]represents the curvature two-form for covd acting on \
+vbundle."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 128008],
+     Cell[
+      "The two explicit indices belong to vbundle; exterior degree is two.",
+      "Text", CellID -> 128009], Cell["For the tangent bundle of \
+ManifoldOfCovD[covd], CurvatureForm automatically becomes RiemannForm[covd]. \
+CurvatureForm[PD, vbundle] is Zero.", "Text", CellID -> 128010],
+     Cell["Curvature forms appear when an exterior covariant derivative is \
+applied twice to a tensor-valued form.", "Text", CellID -> 128011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 128019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 128020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 128021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 128022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 128023],
+     Cell["A tangent-bundle curvature form becomes a Riemann form:", "Text",
+      CellID -> 128001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"CurvatureForm", "[", RowBox[{"CD", ",",
+                "TangentM"}], "]"}], "[", RowBox[{"a", ",", RowBox[{"-",
+                "b"}]}], "]"}]], "Input", CellID -> 128002],
+        Cell[BoxData[InterpretationBox[StyleBox[GridBox[
+             {{"R[\[EmptyDownTriangle]]", StyleBox[GridBox[{{"a", " "},
+                  {" ", "b"}}, RowSpacings -> 0, ColumnSpacings -> 0.05,
+                 GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+             ColumnSpacings -> 0.05, RowAlignments -> Center],
+            AutoSpacing -> False, ShowAutoStyles -> False],
+           xAct`xTerior`RiemannForm[Global`CD][Global`a, -Global`b],
+           Editable -> False]], "Output", CellID -> 128003]}, Open]],
+     Cell["Inspect its exterior degree:", "Text", CellID -> 128004],
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"Deg", "[",
+            RowBox[{RowBox[{"CurvatureForm", "[", RowBox[{"CD", ",",
+                  "TangentM"}], "]"}], "[", RowBox[{"a", ",", RowBox[
+                 {"-", "b"}]}], "]"}], "]"}]], "Input", CellID -> 128005],
+        Cell[BoxData["2"], "Output", CellID -> 128006]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 128012],
+     Cell[TextData[{ButtonBox["RiemannForm", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "RiemannForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ConnectionForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ConnectionForm.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CurvatureFormToTensor",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CurvatureFormToTensor.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChangeCurvatureForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChangeCurvatureForm.nb"], None}]}], "Text",
+      CellID -> 128013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 128036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 128037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 128014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 128015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 128016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 128017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 128018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

@@ -1,0 +1,107 @@
+Notebook[{Cell[CellGroupData[{Cell["$DerivationSortOrder", "Title",
+      CellID -> 117007], Cell[TextData[{Cell[BoxData["$DerivationSortOrder"],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"], "\
+\[LineSeparator]specifies the default left-to-right order used by \
+SortDerivations."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 117008], Cell["The implemented value is {CartanD, Int, Diff}. \
+The package usage message mentions LieD, but the sorting implementation uses \
+CartanD.", "Text", CellID -> 117009], Cell["Any replacement value must be a \
+permutation of {CartanD, Int, Diff}. Use Block to make a temporary change, or \
+pass an explicit order to SortDerivations.", "Text", CellID -> 117010]},
+    Open]], Cell[CellGroupData[{Cell["Load xTerior", "Section",
+      CellID -> 117018], Cell[BoxData[RowBox[{"Needs", "[",
+         "\"xAct`xTerior`\"", "]"}]], "Input", CellID -> 117019]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 117020],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 117021],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefTensor", "[",
+             RowBox[{RowBox[{"v", "[", "a", "]"}], ",", "M"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 117022], Cell["Inspect the default order:", "Text",
+      CellID -> 117001], Cell[CellGroupData[
+       {Cell[BoxData["$DerivationSortOrder"], "Input", CellID -> 117002],
+        Cell[BoxData[RowBox[{"{", RowBox[{"CartanD", ",", "Int", ",",
+              "Diff"}], "}"}]], "Output", CellID -> 117003]}, Open]],
+     Cell["Temporarily put exterior derivatives first:", "Text",
+      CellID -> 117004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"Block", "[", RowBox[{RowBox[{"{",
+                RowBox[{"$DerivationSortOrder", "=", RowBox[{"{", RowBox[
+                     {"Diff", ",", "Int", ",", "CartanD"}], "}"}]}], "}"}],
+              ",", RowBox[{"SortDerivations", "[", RowBox[
+                 {RowBox[{"Int", "[", RowBox[{"v", "[", "a", "]"}], "]"}],
+                  "[", RowBox[{"Diff", "[", RowBox[{"beta", "[", "]"}],
+                    "]"}], "]"}], "]"}]}], "]"}]], "Input",
+         CellID -> 117005], Cell[BoxData[RowBox[
+           {RowBox[{"-", InterpretationBox[StyleBox[RowBox[{"d", "[",
+                  InterpretationBox[StyleBox[RowBox[{SubscriptBox["\[Iota]",
+                       InterpretationBox[StyleBox[GridBox[{{"v", StyleBox[
+                          GridBox[{{"a"}, {" "}}, RowSpacings -> 0,
+                          ColumnSpacings -> 0.05, GridFrameMargins ->
+                          {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                          ColumnSpacings -> 0.05, RowAlignments -> Center],
+                         AutoSpacing -> False, ShowAutoStyles -> False],
+                        Global`v[Global`a], Editable -> False]], "[",
+                      InterpretationBox[StyleBox["beta", AutoSpacing ->
+                         False, ShowAutoStyles -> False], Global`beta[],
+                       Editable -> False], "]"}], AutoSpacing -> False,
+                    ShowAutoStyles -> False], xAct`xTerior`Int[Global`v[
+                      Global`a]][Global`beta[]], Editable -> False], "]"}],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`Diff[xAct`xTerior`Int[Global`v[Global`a]][
+                 Global`beta[]], xAct`xTensor`PD], Editable -> False]}], "+",
+            InterpretationBox[StyleBox[RowBox[{SubscriptBox["L",
+                 InterpretationBox[StyleBox[GridBox[{{"v", StyleBox[GridBox[
+                        {{"a"}, {" "}}, RowSpacings -> 0, ColumnSpacings ->
+                         0.05, GridFrameMargins -> {{0, 0}, {0, 0}}],
+                       FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                    RowAlignments -> Center], AutoSpacing -> False,
+                   ShowAutoStyles -> False], Global`v[Global`a], Editable ->
+                   False]], "[", InterpretationBox[StyleBox["beta",
+                  AutoSpacing -> False, ShowAutoStyles -> False],
+                 Global`beta[], Editable -> False], "]"}], AutoSpacing ->
+               False, ShowAutoStyles -> False], xAct`xTerior`CartanD[Global`v[
+                Global`a]][Global`beta[], xAct`xTensor`PD],
+             Editable -> False]}]], "Output", CellID -> 117006]}, Open]]},
+    Open]], Cell[CellGroupData[{Cell["See Also", "Subsection",
+      CellID -> 117011], Cell[TextData[{ButtonBox["SortDerivations",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "SortDerivations.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CartanD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CartanD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Int",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Int.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}]}], "Text",
+      CellID -> 117012]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 117035],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 117036]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 117013],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 117014]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 117015],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 117016],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 117017]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

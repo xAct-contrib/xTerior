@@ -1,0 +1,60 @@
+Notebook[{Cell[CellGroupData[{Cell["PDFrame", "Title", CellID -> 122004],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"PDFrame", "[",
+              StyleBox["mani", FontSlant -> "Italic"], "]"}], "[",
+            RowBox[{"-", StyleBox["a", FontSlant -> "Italic"]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"],
+        "\[LineSeparator]represents a holonomic frame element on mani."}],
+      "Text", CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 122005],
+     Cell["PDFrame[mani] has one covariant tangent-bundle slot and degree one \
+with respect to CircleTimes.", "Text", CellID -> 122006],
+     Cell["DefChart associates component values with coordinate vector \
+fields. PDFrame is used by ExpandCovD and by Koszul derivatives in coordinate \
+frames.", "Text", CellID -> 122007]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 122015],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 122016]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 122017],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 122018],
+     Cell[BoxData[RowBox[{RowBox[{"DefManifold", "[",
+           RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                 ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",", "i",
+                 ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}]], "Input",
+      CellID -> 122019], Cell["Inspect a holonomic frame element:", "Text",
+      CellID -> 122001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"SlotsOfTensor", "[",
+                RowBox[{"PDFrame", "[", "M", "]"}], "]"}], ",",
+              RowBox[{"Grade", "[", RowBox[{RowBox[{RowBox[{"PDFrame", "[",
+                      "M", "]"}], "[", RowBox[{"-", "a"}], "]"}], ",",
+                  "CircleTimes"}], "]"}]}], "}"}]], "Input",
+         CellID -> 122002], Cell[BoxData[RowBox[
+           {"{", RowBox[{RowBox[{"{", RowBox[{"-", InterpretationBox[
+                   StyleBox["\[DoubleStruckCapitalT]M", AutoSpacing -> False,
+                    ShowAutoStyles -> False], Global`TangentM, Editable ->
+                    False]}], "}"}], ",", "1"}], "}"}]], "Output",
+         CellID -> 122003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 122008],
+     Cell[TextData[{ButtonBox["eFrame", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "eFrame.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Koszul",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Koszul.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ExpandKoszul",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ExpandKoszul.nb"], None}]}], "Text",
+      CellID -> 122009]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 122010],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 122011]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 122012],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 122013],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 122014]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

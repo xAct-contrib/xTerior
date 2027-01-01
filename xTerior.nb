@@ -402,23 +402,13 @@ Cell[BoxData["\<\"xAct`xTerior`\"\>"], \
 "Output",ExpressionUUID->"3a7fd4fb-f51b-4c6a-8197-67e816fd6bce"]
 }, Open  ]],
 
-Cell[TextData[{
- "Explicit (not hidden) import of ",
- StyleBox["xTensor",
-  FontSlant->"Italic",
-  FontColor->RGBColor[0, 0, 1]],
- ", ",
- StyleBox["xPerm",
-  FontSlant->"Italic",
-  FontColor->RGBColor[0, 0, 1]],
- " and ",
- StyleBox["xCore",
-  FontSlant->"Italic",
-  FontColor->RGBColor[0, 0, 1]],
- ": ",
- StyleBox["Alfonso: do we need xCoba ?",
-  FontWeight->"Bold"]
-}], "Text",ExpressionUUID->"e1f85c58-ceb1-4285-963a-90187e1b0ffb"],
+Cell["Declare the exterior derivative before BeginPackage to avoid the conflict with System`Diff in Wolfram Language 14.1 and later.", "Text"],
+
+Cell[BoxData[
+ RowBox[{"xAct`xTerior`Diff", ";"}]], "Input", InitializationCell->True],
+
+Cell["Import xCoba, xTensor, xPerm and xCore.", "Text",
+ ExpressionUUID->"e1f85c58-ceb1-4285-963a-90187e1b0ffb"],
 
 Cell[CellGroupData[{
 
@@ -1053,7 +1043,7 @@ mani.\>\""}], ";"}], "\[IndentingNewLine]",
     RowBox[{
      RowBox[{"Koszul", "::", "usage"}], "=", 
      "\"\<Koszul is the head used to introduce the Koszul operator. The \
-latter is constructed by appending this head to the xTensor symbol used to \
+latter is constructed by prepending this head to the xTensor symbol used to \
 represent a covariant derivative\>\""}], ";"}], "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{
@@ -1229,7 +1219,7 @@ Cell[BoxData["\<\"xAct`xTerior`Private`\"\>"], \
 "Output",ExpressionUUID->"9833f02f-3310-4982-b632-83efee275bf4"]
 }, Open  ]],
 
-Cell["There are ?? reserved words in version 0.9.1 :", \
+Cell["Version 0.9.1 exports 42 names, including 39 with usage messages.", \
 "Text",ExpressionUUID->"773e09b7-adab-4968-acb0-e90601644e05"],
 
 Cell[CellGroupData[{
@@ -1275,8 +1265,7 @@ Cell[BoxData["42"], \
 Cell[CellGroupData[{
 
 Cell[BoxData["$ContextPath"], "Input",
- InitializationCell->
-  True,ExpressionUUID->"2757684e-279e-4235-aaa8-4f22ec95f12f"],
+ ExpressionUUID->"2757684e-279e-4235-aaa8-4f22ec95f12f"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -4861,9 +4850,22 @@ Cell[BoxData[
         RowBox[{"CovD", ",", "covd"}], "]"}]}]}], "}"}], ",", 
     "\[IndentingNewLine]", 
     RowBox[{
-     RowBox[{"xAct`xTerior`Private`DefGradedDerivation", "[", 
+     RowBox[{"(*", " ", RowBox[{"Leibniz", " ", "rule", " ", "for", " ", "Wedge"}], " ", "*)"}],
+     "\[IndentingNewLine]",
+     RowBox[{
+      RowBox[{RowBox[{"covd", "[", "ind_", "]"}], "[", "scalar_Wedge", "]"}], ":=",
+      RowBox[{"Sum", "[",
+       RowBox[{
+        RowBox[{"MapAt", "[",
+         RowBox[{
+          RowBox[{RowBox[{RowBox[{"covd", "[", "ind", "]"}], "[", "#", "]"}], "&"}],
+          ",", "scalar", ",", "i"}], "]"}], ",",
+        RowBox[{"{", RowBox[{"i", ",", "1", ",",
+         RowBox[{"Length", "[", "scalar", "]"}]}], "}"}]}], "]"}]}], ";",
+     "\[IndentingNewLine]",
+     RowBox[{"xAct`xTerior`Private`DefGradedDerivation", "[",
       RowBox[{
-       RowBox[{"covdsymbol", "[", "v_", "]"}], ",", "CircleTimes", ",", "0", 
+       RowBox[{"covdsymbol", "[", "v_", "]"}], ",", "CircleTimes", ",", "0",
        ",", 
        RowBox[{"PrintAs", "\[Rule]", 
         RowBox[{"Last", "@", 
@@ -4937,6 +4939,16 @@ Cell[BoxData[
         RowBox[{
          RowBox[{"covdsymbolf", "[", "expr2", "]"}], ",", "expr1"}], 
         "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"HoldPattern", "[",
+       RowBox[{"covdsymbolf", "[",
+        RowBox[{"CircleTimes", "[", RowBox[{"expr1_", ",", "expr2_"}], "]"}], "]"}], "]"}], ":=",
+      RowBox[{
+       RowBox[{"CircleTimes", "[",
+        RowBox[{RowBox[{"covdsymbolf", "[", "expr1", "]"}], ",", "expr2"}], "]"}], "+",
+       RowBox[{"CircleTimes", "[",
+        RowBox[{"expr1", ",", RowBox[{"covdsymbolf", "[", "expr2", "]"}]}], "]"}]}]}], ";",
+     "\[IndentingNewLine]",
      RowBox[{"CircleTimes", "/:", 
       RowBox[{"HoldPattern", "@", 
        RowBox[{"Grade", "[", 
@@ -7897,30 +7909,24 @@ Cell[BoxData[
              RowBox[{
               RowBox[{"TorsionQ", "@", "covd"}], ",", 
               RowBox[{
-               RowBox[{
-                RowBox[{"-", 
+               RowBox[{"-",
+                RowBox[{"Wedge", "[",
                  RowBox[{
-                  RowBox[{"ConnectionForm", "[", 
-                   RowBox[{"covd", ",", 
-                    RowBox[{"VBundleOfIndex", "@", "ind"}]}], "]"}], "[", 
-                  RowBox[{"ind", ",", 
-                   RowBox[{"-", "a"}]}], "]"}]}], "\[Wedge]", 
-                RowBox[{
-                 RowBox[{"Coframe", "[", "mani", "]"}], "[", "a", "]"}]}], 
-               "+", 
+                  RowBox[{
+                   RowBox[{"ConnectionForm", "[",
+                    RowBox[{"covd", ",", RowBox[{"VBundleOfIndex", "@", "ind"}]}], "]"}], "[",
+                   RowBox[{"ind", ",", RowBox[{"-", "a"}]}], "]"}], ",",
+                  RowBox[{RowBox[{"Coframe", "[", "mani", "]"}], "[", "a", "]"}]}], "]"}]}], "+",
                RowBox[{
-                RowBox[{"TorsionForm", "[", "covd", "]"}], "[", "ind", 
-                "]"}]}], ",", 
-              RowBox[{
-               RowBox[{"-", 
+                RowBox[{"TorsionForm", "[", "covd", "]"}], "[", "ind", "]"}]}], ",",
+              RowBox[{"-",
+               RowBox[{"Wedge", "[",
                 RowBox[{
-                 RowBox[{"ConnectionForm", "[", 
-                  RowBox[{"covd", ",", 
-                   RowBox[{"VBundleOfIndex", "@", "ind"}]}], "]"}], "[", 
-                 RowBox[{"ind", ",", 
-                  RowBox[{"-", "a"}]}], "]"}]}], "\[Wedge]", 
-               RowBox[{
-                RowBox[{"Coframe", "[", "mani", "]"}], "[", "a", "]"}]}]}], 
+                 RowBox[{
+                  RowBox[{"ConnectionForm", "[",
+                   RowBox[{"covd", ",", RowBox[{"VBundleOfIndex", "@", "ind"}]}], "]"}], "[",
+                  RowBox[{"ind", ",", RowBox[{"-", "a"}]}], "]"}], ",",
+                 RowBox[{RowBox[{"Coframe", "[", "mani", "]"}], "[", "a", "]"}]}], "]"}]}]}],
              "]"}]}], "]"}]}], ",", "\[IndentingNewLine]", 
          RowBox[{"(*", " ", 
           RowBox[{

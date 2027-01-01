@@ -1,0 +1,51 @@
+Notebook[{Cell["Exterior Calculus with xTerior", "Title"],
+  Cell["xTerior 0.9.1 for xAct", "Subtitle"],
+  Cell["Alfonso Garc\[IAcute]a-Parrado G\[OAcute]mez-Lobo and Leo C. Stein",
+   "Text", FontSlant -> "Italic"],
+  Cell[TextData[{ButtonBox["Open the tutorial", BaseStyle -> "Hyperlink",
+      ButtonData -> {FrontEnd`FileName[{"English", "Tutorials"},
+         "ExteriorCalculus.nb"], None}],
+     " to work through the examples in order, or browse the ",
+     ButtonBox["guide to all 39 symbols", BaseStyle -> "Hyperlink",
+      ButtonData -> {FrontEnd`FileName[{"English", "Guides"}, "xTerior.nb"],
+        None}], " for syntax and independent examples."}], "Text"],
+  Cell["Getting started", "Section"], Cell["Install xAct and xTerior as \
+described in xTerior.readme. In a fresh kernel, evaluate the following cell \
+to load the package.", "Text"],
+  Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input"],
+  Cell["Tutorial contents", "Section"], Cell["The sections share definitions \
+and previous results. Start at the beginning when evaluating the tutorial. \
+The links below jump to individual sections for reading.", "Text"],
+  Cell[TextData[{ButtonBox["1. Example session", BaseStyle -> "Hyperlink",
+      ButtonData -> {FrontEnd`FileName[{"English", "Tutorials"},
+         "ExteriorCalculus.nb"], "Section1"}]}], "Text"],
+  Cell[TextData[
+    {ButtonBox["2. Definition and basic properties of differential forms",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section2"}]}], "Text"],
+  Cell[TextData[{ButtonBox["3. Cartan structure equations",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section3"}]}], "Text"],
+  Cell[TextData[{ButtonBox["4. Hodge dual and co-differential",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section4"}]}], "Text"],
+  Cell[TextData[{ButtonBox["5. Exterior covariant derivative",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section5"}]}], "Text"],
+  Cell[TextData[{ButtonBox["6. Lie derivative and inner contraction",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section6"}]}], "Text"],
+  Cell[TextData[{ButtonBox["7. Variational derivative of top-degree forms",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section7"}]}], "Text"],
+  Cell[TextData[{ButtonBox["8. Working with coordinate charts",
+      BaseStyle -> "Hyperlink", ButtonData ->
+       {FrontEnd`FileName[{"English", "Tutorials"}, "ExteriorCalculus.nb"],
+        "Section8"}]}], "Text"]}, WindowSize -> {900, 850},
+ CellContext -> "Global`", StyleDefinitions -> "Default.nb"]

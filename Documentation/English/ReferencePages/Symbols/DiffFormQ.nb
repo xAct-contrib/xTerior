@@ -1,0 +1,50 @@
+Notebook[{Cell[CellGroupData[{Cell["DiffFormQ", "Title", CellID -> 105004],
+     Cell[TextData[{Cell[BoxData["DiffFormQ"], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]is \
+declared as an option intended to make LieToCovD treat its argument as a \
+differential form."}], "Text", CellFrame -> {{3, 0}, {0, 0}},
+      CellFrameColor -> RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10,
+      CellID -> 105005], Cell["In the supplied xTerior 0.9.1 source, only the \
+usage message is present: no option registration or implementation of \
+DiffFormQ is provided.", "Text", CellID -> 105006],
+     Cell["Do not rely on DiffFormQ -> True to alter LieToCovD in this \
+version. For differential forms, use CartanD and CartanDToDiff to apply \
+Cartan's formula.", "Text", CellID -> 105007]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 105015],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 105016]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 105017],
+     Cell["Check whether the option is registered with the loaded xTensor \
+implementation:", "Text", CellID -> 105001],
+     Cell[CellGroupData[{Cell[BoxData[RowBox[{"MemberQ", "[",
+            RowBox[{RowBox[{"First", "/@", RowBox[{"Options", "[",
+                  "LieToCovD", "]"}]}], ",", "DiffFormQ"}], "]"}]], "Input",
+         CellID -> 105002], Cell[BoxData["False"], "Output",
+         CellID -> 105003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 105008],
+     Cell[TextData[{ButtonBox["CartanD", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "CartanD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CartanDToDiff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CartanDToDiff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Int",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Int.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}]}], "Text",
+      CellID -> 105009]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 105010],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 105011]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 105012],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 105013],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 105014]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

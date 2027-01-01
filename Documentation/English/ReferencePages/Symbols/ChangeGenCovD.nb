@@ -1,0 +1,96 @@
+Notebook[{Cell[CellGroupData[{Cell["ChangeGenCovD", "Title",
+      CellID -> 126004],
+     Cell[TextData[{Cell[BoxData[RowBox[{"ChangeGenCovD", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"], ",", StyleBox["cd2",
+               FontSlant -> "Italic"]}], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]rewrites \
+generalized index-free covariant derivatives from cd1 to cd2.", "\n",
+        Cell[BoxData[RowBox[{"ChangeGenCovD", "[",
+            RowBox[{StyleBox["expr", FontSlant -> "Italic"], ",",
+              StyleBox["cd1", FontSlant -> "Italic"]}], "]"}]],
+         "InlineFormula", ScriptLevel -> 0, FontWeight -> "Bold"],
+        "\[LineSeparator]uses PD as the target connection."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 126005],
+     Cell["The generalized derivative is GiveSymbol[CovD, cd1], created when \
+cd1 is defined.", "Text", CellID -> 126006], Cell["The implementation first \
+separates basis objects, and is intended for sums of simple tensor monomials \
+made from rank-one basis elements. It is not a general transformation for \
+arbitrary index-free tensor expressions.", "Text", CellID -> 126007],
+     Cell["A list may replace cd1; ChangeGenCovD[expr] processes the \
+registered covariant derivatives.", "Text", CellID -> 126008]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 126016],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 126017]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 126018],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 126019],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefMetric", "[",
+             RowBox[{RowBox[{"{", RowBox[{"4", ",", "0", ",", "0"}], "}"}],
+               ",", RowBox[{"g", "[", RowBox[{RowBox[{"-", "a"}], ",",
+                   RowBox[{"-", "b"}]}], "]"}], ",", "CD"}], "]"}], ";"}]}]],
+      "Input", CellID -> 126020],
+     Cell["Change the generalized derivative of a coframe element:", "Text",
+      CellID -> 126001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{"ChangeGenCovD", "[",
+            RowBox[{RowBox[{RowBox[{"GiveSymbol", "[", RowBox[{"CovD", ",",
+                    "CD"}], "]"}], "[", RowBox[{RowBox[{"Coframe", "[", "M",
+                    "]"}], "[", "a", "]"}], "]"}], ",", "CD", ",", "PD"}],
+            "]"}]], "Input", CellID -> 126002],
+        Cell[BoxData[RowBox[{RowBox[{"-", RowBox[{"(", RowBox[
+                 {InterpretationBox[StyleBox[GridBox[
+                     {{"\[CapitalGamma][\[EmptyDownTriangle]]", StyleBox[
+                        GridBox[{{"a", " "}, {" ", "b"}}, RowSpacings -> 0,
+                         ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                          {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                     RowAlignments -> Center], AutoSpacing -> False,
+                    ShowAutoStyles -> False], xAct`xTerior`ChristoffelForm[
+                     Global`CD][Global`a, -Global`b], Editable -> False],
+                  "\[CircleTimes]", InterpretationBox[StyleBox[GridBox[
+                     {{"\[Theta]", StyleBox[GridBox[{{"b"}, {" "}},
+                         RowSpacings -> 0, ColumnSpacings -> 0.05,
+                         GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                         9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                      Center], AutoSpacing -> False, ShowAutoStyles ->
+                     False], xAct`xTerior`Coframe[Global`M][Global`b],
+                   Editable -> False]}], ")"}]}], "+",
+            RowBox[{"CovDPD", "[", InterpretationBox[StyleBox[GridBox[
+                 {{"\[Theta]", StyleBox[GridBox[{{"a"}, {" "}},
+                     RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`Coframe[Global`M][Global`a], Editable -> False],
+              "]"}]}]], "Output", CellID -> 126003]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 126009],
+     Cell[TextData[{ButtonBox["ExpandCovD", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "ExpandCovD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ChangeExtD",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ChangeExtD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Koszul",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Koszul.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["ConnectionForm",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "ConnectionForm.nb"], None}]}], "Text",
+      CellID -> 126010]}, Open]],
+  Cell[CellGroupData[{Cell["Related Guides", "Subsection", CellID -> 126011],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 126012]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 126013],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 126014],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 126015]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]

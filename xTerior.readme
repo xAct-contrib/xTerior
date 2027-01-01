@@ -1,84 +1,96 @@
-############################################################################
-#
-# Readme file of the xTerior (version 0.9.0) package - Installation Instructions
-#
-# Language: Mathematica 9.0 or later. 
-#
-# Description: The xTerior package is part of the xAct suite of Mathematica  
-#              packages to deal with computations with differential forms in  
-#              differential geometry.   
-#
-# Developers: Alfonso García-Parrado 
-#             Centro de Matemática, Universidade do Minho (Portugal)                  
-#                      and 
-#             Leo C. Stein
-#             Caltech, CA, United States.
-#             
-# Contact and bug report: alfonso@math.uminho.pt, leo.stein@gmail.com
-#
-############################################################################
+xTerior 0.9.1
+Exterior calculus for xAct
+==========================
 
-The authors kindly ask that researchers who have used the package cite
-references describing it.
+Alfonso García-Parrado Gómez-Lobo (Universidad de Córdoba, Spain)
+Leo C. Stein (University of Mississippi, USA)
+Contact and bug reports: agparrado@uco.es, leo.stein@gmail.com
+Project: https://www.xact.es/xTerior/
+License: GNU General Public License, version 2 or later
 
-INSTALLATION INSTRUCTIONS
+If you use xTerior in your research, please cite the references describing it.
 
-In order to run xTerior you need to have first:
+Requirements
+------------
 
-1) Mathematica, at least version 9.0 (earlier versions might also work).
+The package source specifies Mathematica 9.0 or later and xTensor 1.1.2
+(23 August 2015) or later. Install a compatible xAct suite from
+https://www.xact.es/ including xCore, xPerm, xTensor and xCoba.
+Use the Mathematica notebook front end to read the documentation.
 
-2) The xAct software, including xTerior and other packages it needs.
-   They can all be downloaded as a single file
-   (the current version is 1.1.2):
- 
-   Linux/Unix/Mac users:
-      http://www.xact.es/download/xAct_1.1.2.tgz
-   Windows users:
-      http://www.xact.es/download/xAct_1.1.2.zip
+Standalone installation
+-----------------------
 
-The file xAct_1.1.2.tgz (or .zip) must be unpacked in one of the
-directories prepared for Mathematica addons. We recommend,
-for single-user installations:
+1. Locate your xAct directory. In Mathematica, evaluate
 
-  Linux/Unix:
-      $HOME/.Mathematica/Applications/
-  Windows:
-      C:\Document and Settings\<user>\Application Data\Mathematica\Applications\
-  Mac:
-      /Users/<user>/Library/Mathematica/Applications/
+       FindFile["xAct`xTensor`"]
 
-or for system-wide installations:
+   For example, if the result ends in xAct/xTensor/Kernel/init.m, use
+   that xAct directory. A typical per-user location is given by
 
-  Linux/Unix:
-      /usr/share/Mathematica/Applications/
-  Windows:
-      C:\Documents and settings\All Users\Application data\Mathematica\Applications\
-  Mac:
-      /Library/Mathematica/Applications/
+       FileNameJoin[{$UserBaseDirectory, "Applications", "xAct"}]
 
-Everything will be placed in a directory xAct under Applications/.
-For further installation hints see the "Installation Notes" at the
-xAct webpage.
+2. Create the xTerior directory inside xAct. If it already exists,
+   save a backup of the old directory outside the package search path.
+   Copy the following files and directories together, keeping this layout.
 
-That means that the structure of the essential dependencies should be something like
+       xAct/
+           xCore/
+           xPerm/
+           xTensor/
+           xCoba/
+           xTerior/
+               Kernel/
+                   init.m
+               xTerior.m
+               xTerior.nb
+               xTerior.readme
+               Documentation/
+                   xTeriorDoc.nb
+                   English/
+                       Guides/
+                       ReferencePages/
+                           Symbols/
+                       Tutorials/
 
-.../Applications/xAct/xTensor
-                     /xPerm
-                     /xCoba
-                     /Documentation/English/xTeriorDoc.nb
-                     /xTerior/Kernel/init.m
-                            /xTerior.m
-                            /xTerior.nb
-                 
+   This distribution loads xTerior.m through Kernel/init.m. No paclet
+   installation or build is needed. Leave xTerior.wl, PacletInfo.wl,
+   xTerior-paclet and any .paclet archives out of the installation.
 
-At this point, it should be possible to execute everything in the
-xTeriorDoc.nb file. 
+3. Start a fresh kernel. Before loading the package, evaluate
 
-SPECIAL NOTES FOR WINDOWS USERS:
+       FindFile["xAct`xTerior`"]
 
-1) The external executable of the xPerm package is required to speed up
-   the computations. It works for all Mathematica versions under Linux and
-   Mac, but only for Mathematica 6.0 or higher under Windows.
+   Check that this resolves to the new xAct/xTerior/Kernel/init.m.
+   If a different copy takes precedence, you can load this one directly
+   in a fresh kernel with the full path to its loader, for example
 
-2) A DOS-like window may appear when loading this executable. Do not
-   close it; it can be minimized at the task bar.
+       Get[FileNameJoin[{$UserBaseDirectory, "Applications", "xAct",
+                         "xTerior", "Kernel", "init.m"}]]
+
+   Adjust the path if you installed xAct elsewhere.
+
+4. To load by context, evaluate this in its own input cell.
+
+       Needs["xAct`xTerior`"]
+
+   Then check the version and the context of the exterior derivative.
+
+       {xAct`xTerior`$Version, Context[Diff]}
+
+   The expected result is {{"0.9.1", {2019, 5, 17}}, "xAct`xTerior`"}.
+   On systems with a built-in Diff, use xAct`xTerior`Diff explicitly
+   if needed.
+
+Documentation and source
+------------------------
+
+Open Documentation/xTeriorDoc.nb for the tutorial and symbol guide.
+The notebooks link to one another using relative paths, so keep the
+Documentation directory together. The tutorial shares definitions and
+previous outputs across sections. Run its input cells in order in a fresh
+kernel. Each symbol page has its own setup for a separate fresh kernel.
+
+The top-level xTerior.nb is the package source. Saving it in the front
+end regenerates xTerior.m from the initialization cells. Make changes to
+the source notebook so they survive regeneration.

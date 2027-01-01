@@ -1,0 +1,111 @@
+Notebook[{Cell[CellGroupData[{Cell["Int", "Title", CellID -> 113007],
+     Cell[TextData[{Cell[BoxData[RowBox[{RowBox[{"Int", "[",
+              StyleBox["v", FontSlant -> "Italic"], "]"}], "[",
+            StyleBox["form", FontSlant -> "Italic"], "]"}]], "InlineFormula",
+         ScriptLevel -> 0, FontWeight -> "Bold"], "\[LineSeparator]represents \
+the interior contraction of form with the vector v."}], "Text",
+      CellFrame -> {{3, 0}, {0, 0}}, CellFrameColor ->
+       RGBColor[0.16, 0.43, 0.63], CellFrameMargins -> 10, CellID -> 113008],
+     Cell["Use a rank-one tensor such as v[a] for v. Interior contraction \
+lowers exterior degree by one.", "Text", CellID -> 113009],
+     Cell["Int annihilates degree-zero expressions and applies the graded \
+Leibniz rule to Wedge products.", "Text", CellID -> 113010],
+     Cell["Contraction with Coframe[mani][a] or dx[mani][a] returns the \
+corresponding vector component.", "Text", CellID -> 113011]}, Open]],
+  Cell[CellGroupData[{Cell["Load xTerior", "Section", CellID -> 113019],
+     Cell[BoxData[RowBox[{"Needs", "[", "\"xAct`xTerior`\"", "]"}]], "Input",
+      CellID -> 113020]}, Open]],
+  Cell[CellGroupData[{Cell["Basic Examples", "Section", CellID -> 113021],
+     Cell["Set up the geometric objects used in this page (evaluate once in a \
+fresh kernel):", "Text", CellID -> 113022],
+     Cell[BoxData[RowBox[{RowBox[{RowBox[{"DefManifold", "[",
+             RowBox[{"M", ",", "4", ",", RowBox[{"{", RowBox[{"a", ",", "b",
+                   ",", "c", ",", "d", ",", "e", ",", "f", ",", "h", ",",
+                   "i", ",", "j", ",", "k"}], "}"}]}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefTensor", "[",
+             RowBox[{RowBox[{"v", "[", "a", "]"}], ",", "M"}], "]"}], ";"}],
+         "\[IndentingNewLine]", RowBox[{RowBox[{"DefDiffForm", "[",
+             RowBox[{RowBox[{"alpha", "[", "]"}], ",", "M", ",", "1"}],
+             "]"}], ";"}], "\[IndentingNewLine]",
+         RowBox[{RowBox[{"DefDiffForm", "[", RowBox[{RowBox[{"beta", "[",
+                 "]"}], ",", "M", ",", "2"}], "]"}], ";"}]}]], "Input",
+      CellID -> 113023], Cell["Contract a canonical one-form:", "Text",
+      CellID -> 113001], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"Int", "[", RowBox[{"v", "[", "a",
+                "]"}], "]"}], "[", RowBox[{RowBox[{"Coframe", "[", "M",
+                "]"}], "[", "b", "]"}], "]"}]], "Input", CellID -> 113002],
+        Cell[BoxData[InterpretationBox[StyleBox[GridBox[
+             {{"v", StyleBox[GridBox[{{"b"}, {" "}}, RowSpacings -> 0,
+                 ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                   {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+             RowAlignments -> Center], AutoSpacing -> False,
+            ShowAutoStyles -> False], Global`v[Global`b],
+           Editable -> False]], "Output", CellID -> 113003]}, Open]],
+     Cell["Contract a wedge of two coframe elements:", "Text",
+      CellID -> 113004], Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"Int", "[", RowBox[{"v", "[", "a",
+                "]"}], "]"}], "[", RowBox[{RowBox[{RowBox[{"Coframe", "[",
+                  "M", "]"}], "[", "b", "]"}], "\[Wedge]",
+              RowBox[{RowBox[{"Coframe", "[", "M", "]"}], "[", "c", "]"}]}],
+            "]"}]], "Input", CellID -> 113005],
+        Cell[BoxData[RowBox[{RowBox[{RowBox[{"-", InterpretationBox[
+                 StyleBox[GridBox[{{"v", StyleBox[GridBox[{{"c"}, {" "}},
+                       RowSpacings -> 0, ColumnSpacings -> 0.05,
+                       GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize ->
+                       9]}}, ColumnSpacings -> 0.05, RowAlignments ->
+                    Center], AutoSpacing -> False, ShowAutoStyles -> False],
+                 Global`v[Global`c], Editable -> False]}], " ",
+              InterpretationBox[StyleBox[GridBox[{{"\[Theta]", StyleBox[
+                    GridBox[{{"b"}, {" "}}, RowSpacings -> 0,
+                     ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                       {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                 RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], xAct`xTerior`Coframe[Global`M][
+                Global`b], Editable -> False]}], "+",
+            RowBox[{InterpretationBox[StyleBox[GridBox[{{"v", StyleBox[
+                    GridBox[{{"b"}, {" "}}, RowSpacings -> 0,
+                     ColumnSpacings -> 0.05, GridFrameMargins -> {{0, 0},
+                       {0, 0}}], FontSize -> 9]}}, ColumnSpacings -> 0.05,
+                 RowAlignments -> Center], AutoSpacing -> False,
+                ShowAutoStyles -> False], Global`v[Global`b], Editable ->
+                False], " ", InterpretationBox[StyleBox[GridBox[
+                 {{"\[Theta]", StyleBox[GridBox[{{"c"}, {" "}},
+                     RowSpacings -> 0, ColumnSpacings -> 0.05,
+                     GridFrameMargins -> {{0, 0}, {0, 0}}], FontSize -> 9]}},
+                 ColumnSpacings -> 0.05, RowAlignments -> Center],
+                AutoSpacing -> False, ShowAutoStyles -> False],
+               xAct`xTerior`Coframe[Global`M][Global`c], Editable ->
+                False]}]}]], "Output", CellID -> 113006]}, Open]]}, Open]],
+  Cell[CellGroupData[{Cell["See Also", "Subsection", CellID -> 113012],
+     Cell[TextData[{ButtonBox["CartanD", BaseStyle -> "Hyperlink",
+         ButtonData -> {FrontEnd`FileName[{}, "CartanD.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["CartanDToDiff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "CartanDToDiff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Diff",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Diff.nb"], None}],
+        " \[FilledVerySmallSquare] ", ButtonBox["Coframe",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{}, "Coframe.nb"], None}]}], "Text",
+      CellID -> 113013]}, Open]],
+  Cell[CellGroupData[{Cell["Tutorial", "Subsection", CellID -> 113036],
+     Cell[TextData[{ButtonBox["Exterior Calculus with xTerior",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Tutorials"},
+            "ExteriorCalculus.nb"], None}]}], "Text", CellID -> 113037]},
+    Open]], Cell[CellGroupData[{Cell["Related Guides", "Subsection",
+      CellID -> 113014],
+     Cell[TextData[{ButtonBox["xTerior: Exterior Calculus",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {FrontEnd`FileName[{"..", "..", "Guides"}, "xTerior.nb"], None}]}],
+      "Text", CellID -> 113015]}, Open]],
+  Cell[CellGroupData[{Cell["Related Links", "Subsection", CellID -> 113016],
+     Cell[TextData[{ButtonBox["xTerior project", BaseStyle -> "Hyperlink",
+         ButtonData -> {URL["https://www.xact.es/xTerior/"], None}]}],
+      "Text", CellID -> 113017],
+     Cell[TextData[{ButtonBox["xAct tensor algebra packages",
+         BaseStyle -> "Hyperlink", ButtonData ->
+          {URL["https://www.xact.es/"], None}]}], "Text", CellID -> 113018]},
+    Open]]}, WindowSize -> {900, 850}, CellContext -> "Global`",
+ StyleDefinitions -> "Default.nb"]
